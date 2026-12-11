@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: station-service
+
+  datasource:
+    url: ${STATION_DB_URL:jdbc:postgresql://localhost:5432/station_db}
+    username: ${STATION_DB_USERNAME:station}
+    password: ${STATION_DB_PASSWORD:station}
+
+  jpa:
+    # Flyway owns the schema (D6); Hibernate only checks that the entities match it.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        # Loads charging points of many stations in batches instead of one query per station.
+        default_batch_fetch_size: 50
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  mvc:
+    problemdetails:
+      enabled: true
